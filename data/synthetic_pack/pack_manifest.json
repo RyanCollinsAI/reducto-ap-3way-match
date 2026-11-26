@@ -1,0 +1,654 @@
+{
+  "cases": [
+    {
+      "case_id": "01_clean_baseline",
+      "pdf_name": "01_clean_baseline.pdf",
+      "render_mode": "standard",
+      "notes": "Clean 1-page invoice matching PO and warehouse receipt exactly.",
+      "po": {
+        "po_number": "PO-2026-8801",
+        "vendor_name": "Northstar Industrial Packaging LLC",
+        "expected_freight_cap": "125.00",
+        "lines": [
+          {
+            "sku": "PKG-4410",
+            "description": "Corrugated Master Cartons 18x14x12",
+            "uom": "CS",
+            "ordered_qty": "120",
+            "unit_price": "14.50",
+            "gl_account": "5120-PACKAGING"
+          },
+          {
+            "sku": "PKG-4492",
+            "description": "Moisture Barrier Pallet Liners",
+            "uom": "BOX",
+            "ordered_qty": "40",
+            "unit_price": "28.00",
+            "gl_account": "5120-PACKAGING"
+          }
+        ]
+      },
+      "receipt": {
+        "receipt_number": "RCV-9901",
+        "po_number": "PO-2026-8801",
+        "received_date": "2026-11-18",
+        "lines": [
+          {
+            "sku": "PKG-4410",
+            "received_qty": "120"
+          },
+          {
+            "sku": "PKG-4492",
+            "received_qty": "40"
+          }
+        ]
+      },
+      "invoice": {
+        "document_type": "invoice",
+        "vendor_name": "Northstar Industrial Packaging LLC",
+        "invoice_number": "INV-NS-70412",
+        "invoice_date": "2026-11-19",
+        "po_number": "PO-2026-8801",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "PKG-4410",
+            "description": "Corrugated Master Cartons 18x14x12",
+            "uom": "CS",
+            "quantity": "120",
+            "unit_price": "14.50",
+            "line_total": "1740.00"
+          },
+          {
+            "sku": "PKG-4492",
+            "description": "Moisture Barrier Pallet Liners",
+            "uom": "BOX",
+            "quantity": "40",
+            "unit_price": "28.00",
+            "line_total": "1120.00"
+          }
+        ],
+        "subtotal": "2860.00",
+        "freight": "110.00",
+        "tax": "0.00",
+        "discount": "0.00",
+        "total_amount": "2970.00"
+      }
+    },
+    {
+      "case_id": "02_skewed_scan_noise",
+      "pdf_name": "02_skewed_scan_noise.pdf",
+      "render_mode": "skewed_scan",
+      "notes": "Rotated +3.2 deg rasterized scan with salt-and-pepper noise.",
+      "po": {
+        "po_number": "PO-2026-8802",
+        "vendor_name": "Sierra Valve & Controls Inc.",
+        "expected_freight_cap": "85.00",
+        "lines": [
+          {
+            "sku": "VLV-209",
+            "description": "316SS Pneumatic Actuator Valve 2in",
+            "uom": "EA",
+            "ordered_qty": "6",
+            "unit_price": "340.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "GSK-882",
+            "description": "PTFE Sanitary Flange Gasket Kit",
+            "uom": "BOX",
+            "ordered_qty": "12",
+            "unit_price": "42.50",
+            "gl_account": "5310-MAINT"
+          }
+        ]
+      },
+      "receipt": {
+        "receipt_number": "RCV-9902",
+        "po_number": "PO-2026-8802",
+        "received_date": "2026-11-17",
+        "lines": [
+          {
+            "sku": "VLV-209",
+            "received_qty": "6"
+          },
+          {
+            "sku": "GSK-882",
+            "received_qty": "12"
+          }
+        ]
+      },
+      "invoice": {
+        "document_type": "invoice",
+        "vendor_name": "Sierra Valve & Controls Inc.",
+        "invoice_number": "INV-SV-33108",
+        "invoice_date": "2026-11-18",
+        "po_number": "PO-2026-8802",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "VLV-209",
+            "description": "316SS Pneumatic Actuator Valve 2in",
+            "uom": "EA",
+            "quantity": "6",
+            "unit_price": "340.00",
+            "line_total": "2040.00"
+          },
+          {
+            "sku": "GSK-882",
+            "description": "PTFE Sanitary Flange Gasket Kit",
+            "uom": "BOX",
+            "quantity": "12",
+            "unit_price": "42.50",
+            "line_total": "510.00"
+          }
+        ],
+        "subtotal": "2550.00",
+        "freight": "75.00",
+        "tax": "210.38",
+        "discount": "0.00",
+        "total_amount": "2835.38"
+      }
+    },
+    {
+      "case_id": "03_multipage_split_table",
+      "pdf_name": "03_multipage_split_table.pdf",
+      "render_mode": "standard",
+      "notes": "2-page invoice splitting a 14-line MRO parts table across pages.",
+      "po": {
+        "po_number": "PO-2026-8803",
+        "vendor_name": "Bayview MRO Distributors",
+        "expected_freight_cap": "150.00",
+        "lines": [
+          {
+            "sku": "MRO-101",
+            "description": "Conveyor Roller Bearing Assembly Type-1",
+            "uom": "EA",
+            "ordered_qty": "5",
+            "unit_price": "20.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-102",
+            "description": "Conveyor Roller Bearing Assembly Type-2",
+            "uom": "EA",
+            "ordered_qty": "6",
+            "unit_price": "22.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-103",
+            "description": "Conveyor Roller Bearing Assembly Type-3",
+            "uom": "EA",
+            "ordered_qty": "4",
+            "unit_price": "24.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-104",
+            "description": "Conveyor Roller Bearing Assembly Type-4",
+            "uom": "EA",
+            "ordered_qty": "5",
+            "unit_price": "26.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-105",
+            "description": "Conveyor Roller Bearing Assembly Type-5",
+            "uom": "EA",
+            "ordered_qty": "6",
+            "unit_price": "28.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-106",
+            "description": "Conveyor Roller Bearing Assembly Type-6",
+            "uom": "EA",
+            "ordered_qty": "4",
+            "unit_price": "30.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-107",
+            "description": "Conveyor Roller Bearing Assembly Type-7",
+            "uom": "EA",
+            "ordered_qty": "5",
+            "unit_price": "32.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-108",
+            "description": "Conveyor Roller Bearing Assembly Type-8",
+            "uom": "EA",
+            "ordered_qty": "6",
+            "unit_price": "34.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-109",
+            "description": "Conveyor Roller Bearing Assembly Type-9",
+            "uom": "EA",
+            "ordered_qty": "4",
+            "unit_price": "36.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-110",
+            "description": "Conveyor Roller Bearing Assembly Type-10",
+            "uom": "EA",
+            "ordered_qty": "5",
+            "unit_price": "38.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-111",
+            "description": "Conveyor Roller Bearing Assembly Type-11",
+            "uom": "EA",
+            "ordered_qty": "6",
+            "unit_price": "40.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-112",
+            "description": "Conveyor Roller Bearing Assembly Type-12",
+            "uom": "EA",
+            "ordered_qty": "4",
+            "unit_price": "42.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-113",
+            "description": "Conveyor Roller Bearing Assembly Type-13",
+            "uom": "EA",
+            "ordered_qty": "5",
+            "unit_price": "44.00",
+            "gl_account": "5310-MAINT"
+          },
+          {
+            "sku": "MRO-114",
+            "description": "Conveyor Roller Bearing Assembly Type-14",
+            "uom": "EA",
+            "ordered_qty": "6",
+            "unit_price": "46.00",
+            "gl_account": "5310-MAINT"
+          }
+        ]
+      },
+      "receipt": {
+        "receipt_number": "RCV-9903",
+        "po_number": "PO-2026-8803",
+        "received_date": "2026-11-20",
+        "lines": [
+          {
+            "sku": "MRO-101",
+            "received_qty": "5"
+          },
+          {
+            "sku": "MRO-102",
+            "received_qty": "6"
+          },
+          {
+            "sku": "MRO-103",
+            "received_qty": "4"
+          },
+          {
+            "sku": "MRO-104",
+            "received_qty": "5"
+          },
+          {
+            "sku": "MRO-105",
+            "received_qty": "6"
+          },
+          {
+            "sku": "MRO-106",
+            "received_qty": "4"
+          },
+          {
+            "sku": "MRO-107",
+            "received_qty": "5"
+          },
+          {
+            "sku": "MRO-108",
+            "received_qty": "6"
+          },
+          {
+            "sku": "MRO-109",
+            "received_qty": "4"
+          },
+          {
+            "sku": "MRO-110",
+            "received_qty": "5"
+          },
+          {
+            "sku": "MRO-111",
+            "received_qty": "6"
+          },
+          {
+            "sku": "MRO-112",
+            "received_qty": "4"
+          },
+          {
+            "sku": "MRO-113",
+            "received_qty": "5"
+          },
+          {
+            "sku": "MRO-114",
+            "received_qty": "6"
+          }
+        ]
+      },
+      "invoice": {
+        "document_type": "invoice",
+        "vendor_name": "Bayview MRO Distributors",
+        "invoice_number": "INV-BM-61904",
+        "invoice_date": "2026-11-21",
+        "po_number": "PO-2026-8803",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "MRO-101",
+            "description": "Conveyor Roller Bearing Assembly Type-1",
+            "uom": "EA",
+            "quantity": "5",
+            "unit_price": "20.00",
+            "line_total": "100.00"
+          },
+          {
+            "sku": "MRO-102",
+            "description": "Conveyor Roller Bearing Assembly Type-2",
+            "uom": "EA",
+            "quantity": "6",
+            "unit_price": "22.00",
+            "line_total": "132.00"
+          },
+          {
+            "sku": "MRO-103",
+            "description": "Conveyor Roller Bearing Assembly Type-3",
+            "uom": "EA",
+            "quantity": "4",
+            "unit_price": "24.00",
+            "line_total": "96.00"
+          },
+          {
+            "sku": "MRO-104",
+            "description": "Conveyor Roller Bearing Assembly Type-4",
+            "uom": "EA",
+            "quantity": "5",
+            "unit_price": "26.00",
+            "line_total": "130.00"
+          },
+          {
+            "sku": "MRO-105",
+            "description": "Conveyor Roller Bearing Assembly Type-5",
+            "uom": "EA",
+            "quantity": "6",
+            "unit_price": "28.00",
+            "line_total": "168.00"
+          },
+          {
+            "sku": "MRO-106",
+            "description": "Conveyor Roller Bearing Assembly Type-6",
+            "uom": "EA",
+            "quantity": "4",
+            "unit_price": "30.00",
+            "line_total": "120.00"
+          },
+          {
+            "sku": "MRO-107",
+            "description": "Conveyor Roller Bearing Assembly Type-7",
+            "uom": "EA",
+            "quantity": "5",
+            "unit_price": "32.00",
+            "line_total": "160.00"
+          },
+          {
+            "sku": "MRO-108",
+            "description": "Conveyor Roller Bearing Assembly Type-8",
+            "uom": "EA",
+            "quantity": "6",
+            "unit_price": "34.00",
+            "line_total": "204.00"
+          },
+          {
+            "sku": "MRO-109",
+            "description": "Conveyor Roller Bearing Assembly Type-9",
+            "uom": "EA",
+            "quantity": "4",
+            "unit_price": "36.00",
+            "line_total": "144.00"
+          },
+          {
+            "sku": "MRO-110",
+            "description": "Conveyor Roller Bearing Assembly Type-10",
+            "uom": "EA",
+            "quantity": "5",
+            "unit_price": "38.00",
+            "line_total": "190.00"
+          },
+          {
+            "sku": "MRO-111",
+            "description": "Conveyor Roller Bearing Assembly Type-11",
+            "uom": "EA",
+            "quantity": "6",
+            "unit_price": "40.00",
+            "line_total": "240.00"
+          },
+          {
+            "sku": "MRO-112",
+            "description": "Conveyor Roller Bearing Assembly Type-12",
+            "uom": "EA",
+            "quantity": "4",
+            "unit_price": "42.00",
+            "line_total": "168.00"
+          },
+          {
+            "sku": "MRO-113",
+            "description": "Conveyor Roller Bearing Assembly Type-13",
+            "uom": "EA",
+            "quantity": "5",
+            "unit_price": "44.00",
+            "line_total": "220.00"
+          },
+          {
+            "sku": "MRO-114",
+            "description": "Conveyor Roller Bearing Assembly Type-14",
+            "uom": "EA",
+            "quantity": "6",
+            "unit_price": "46.00",
+            "line_total": "276.00"
+          }
+        ],
+        "subtotal": "2348.00",
+        "freight": "140.00",
+        "tax": "0.00",
+        "discount": "0.00",
+        "total_amount": "2488.00"
+      }
+    },
+    {
+      "case_id": "04_merged_sku_freight_tax_split",
+      "pdf_name": "04_merged_sku_freight_tax_split.pdf",
+      "render_mode": "merged_sku",
+      "notes": "Merged SKU/UOM/Description column plus freight, tax, and early-pay discount footer.",
+      "po": {
+        "po_number": "PO-2026-8804",
+        "vendor_name": "Cascade Cold-Chain Supply",
+        "expected_freight_cap": "220.00",
+        "lines": [
+          {
+            "sku": "CLD-770",
+            "description": "Insulated Thermal Pallet Blankets",
+            "uom": "EA",
+            "ordered_qty": "30",
+            "unit_price": "62.00",
+            "gl_account": "5400-LOGISTICS"
+          },
+          {
+            "sku": "CLD-775",
+            "description": "Temp Logger USB-C Single-Use",
+            "uom": "BOX",
+            "ordered_qty": "15",
+            "unit_price": "95.00",
+            "gl_account": "5400-LOGISTICS"
+          }
+        ]
+      },
+      "receipt": {
+        "receipt_number": "RCV-9904",
+        "po_number": "PO-2026-8804",
+        "received_date": "2026-11-20",
+        "lines": [
+          {
+            "sku": "CLD-770",
+            "received_qty": "30"
+          },
+          {
+            "sku": "CLD-775",
+            "received_qty": "15"
+          }
+        ]
+      },
+      "invoice": {
+        "document_type": "invoice",
+        "vendor_name": "Cascade Cold-Chain Supply",
+        "invoice_number": "INV-CC-51209",
+        "invoice_date": "2026-11-21",
+        "po_number": "PO-2026-8804",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CLD-770",
+            "description": "Insulated Thermal Pallet Blankets",
+            "uom": "EA",
+            "quantity": "30",
+            "unit_price": "62.00",
+            "line_total": "1860.00"
+          },
+          {
+            "sku": "CLD-775",
+            "description": "Temp Logger USB-C Single-Use",
+            "uom": "BOX",
+            "quantity": "15",
+            "unit_price": "95.00",
+            "line_total": "1425.00"
+          }
+        ],
+        "subtotal": "3285.00",
+        "freight": "215.00",
+        "tax": "271.01",
+        "discount": "65.70",
+        "total_amount": "3705.31"
+      }
+    },
+    {
+      "case_id": "05_partial_backorder_variance",
+      "pdf_name": "05_partial_backorder_variance.pdf",
+      "render_mode": "standard",
+      "notes": "Invoice bills full 500 qty when warehouse received 350 (150 backordered) plus +$0.45 unit price creep.",
+      "po": {
+        "po_number": "PO-2026-8805",
+        "vendor_name": "Pacific Corrugated Co.",
+        "expected_freight_cap": "180.00",
+        "lines": [
+          {
+            "sku": "COR-901",
+            "description": "Heavy-Wall Bulk Gaylord Totes",
+            "uom": "EA",
+            "ordered_qty": "500",
+            "unit_price": "11.00",
+            "gl_account": "5120-PACKAGING"
+          }
+        ]
+      },
+      "receipt": {
+        "receipt_number": "RCV-9905",
+        "po_number": "PO-2026-8805",
+        "received_date": "2026-11-21",
+        "lines": [
+          {
+            "sku": "COR-901",
+            "received_qty": "350"
+          }
+        ]
+      },
+      "invoice": {
+        "document_type": "invoice",
+        "vendor_name": "Pacific Corrugated Co.",
+        "invoice_number": "INV-PC-88410",
+        "invoice_date": "2026-11-22",
+        "po_number": "PO-2026-8805",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "COR-901",
+            "description": "Heavy-Wall Bulk Gaylord Totes",
+            "uom": "EA",
+            "quantity": "500",
+            "unit_price": "11.45",
+            "line_total": "5725.00"
+          }
+        ],
+        "subtotal": "5725.00",
+        "freight": "180.00",
+        "tax": "0.00",
+        "discount": "0.00",
+        "total_amount": "5905.00"
+      }
+    },
+    {
+      "case_id": "06_negative_credit_memo",
+      "pdf_name": "06_negative_credit_memo.pdf",
+      "render_mode": "standard",
+      "notes": "Negative credit memo reversing damaged pallet return with parenthesized currency.",
+      "po": {
+        "po_number": "PO-2026-8806",
+        "vendor_name": "Redwood Logistics Group",
+        "expected_freight_cap": "0.00",
+        "lines": [
+          {
+            "sku": "PLT-305",
+            "description": "Heat-Treated 48x40 Hardwood Pallets",
+            "uom": "EA",
+            "ordered_qty": "200",
+            "unit_price": "17.75",
+            "gl_account": "5400-LOGISTICS"
+          }
+        ]
+      },
+      "receipt": {
+        "receipt_number": "RCV-9906",
+        "po_number": "PO-2026-8806",
+        "received_date": "2026-11-19",
+        "lines": [
+          {
+            "sku": "PLT-305",
+            "received_qty": "120"
+          }
+        ]
+      },
+      "invoice": {
+        "document_type": "credit_memo",
+        "vendor_name": "Redwood Logistics Group",
+        "invoice_number": "CM-RL-4419",
+        "invoice_date": "2026-11-22",
+        "po_number": "PO-2026-8806",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "PLT-305",
+            "description": "Damaged Pallet Return Credit (80 units)",
+            "uom": "EA",
+            "quantity": "-80",
+            "unit_price": "17.75",
+            "line_total": "-1420.00"
+          }
+        ],
+        "subtotal": "-1420.00",
+        "freight": "0.00",
+        "tax": "0.00",
+        "discount": "0.00",
+        "total_amount": "-1420.00"
+      }
+    }
+  ]
+}
