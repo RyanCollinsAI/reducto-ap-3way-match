@@ -4,8 +4,8 @@ import os
 from pathlib import Path
 from typing import Any
 
-import fitz
 import httpx
+import pymupdf
 
 from .models import ExtractedInvoice
 
@@ -27,7 +27,7 @@ class ReductoClient:
 
     def _headers(self) -> dict[str, str]:
         if not self.api_key:
-            raise RuntimeError("REDUCTO_API_KEY is not set; pass --offline to run without live API calls.")
+            raise RuntimeError("REDUCTO_API_KEY is not set; run without --live to skip the API.")
         return {"Authorization": f"Bearer {self.api_key}"}
 
     def upload_pdf(self, pdf_path: Path) -> str:
@@ -52,12 +52,14 @@ class ReductoClient:
         """Run Reducto /extract on an uploaded PDF using ExtractedInvoice JSON schema."""
         file_ref = self.upload_pdf(pdf_path)
         body: dict[str, Any] = {
-            "document_url": file_ref,
-            "schema": ExtractedInvoice.model_json_schema(),
-            "system_prompt": (
-                "Extract every invoice line item, SKU, unit of measure, subtotal, freight, tax, "
-                "discount, and total_amount exactly. Preserve negative signs for credit memos."
-            ),
+            "input": file_ref,
+            "instructions": {
+                "schema": ExtractedInvoice.model_json_schema(),
+                "system_prompt": (
+                    "Extract every invoice line item, SKU, unit of measure, subtotal, freight, tax, "
+                    "discount, and total_amount exactly. Preserve negative signs for credit memos."
+                ),
+            },
         }
         close_after = self._client is None
         client = self._client or httpx.Client(timeout=120.0)
@@ -80,7 +82,7 @@ class ReductoClient:
 
 def inspect_pdf_stats(pdf_path: Path) -> dict[str, Any]:
     """Quick local PDF metadata check (page count + text layer presence) via PyMuPDF."""
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     try:
         text_chars = sum(len(page.get_text("text").strip()) for page in doc)
         return {

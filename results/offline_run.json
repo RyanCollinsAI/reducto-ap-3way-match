@@ -1,0 +1,324 @@
+[
+  {
+    "case_id": "01_clean_baseline",
+    "invoice_number": "INV-NS-70412",
+    "po_number": "PO-2026-8801",
+    "vendor_name": "Northstar Industrial Packaging LLC",
+    "status": "AUTO_APPROVE",
+    "total_amount": "2970.00",
+    "line_count": 2,
+    "math_ok": true,
+    "discrepancies": [],
+    "erp_payload": {
+      "posting_type": "AP_PO_INVOICE",
+      "po_number": "PO-2026-8801",
+      "invoice_number": "INV-NS-70412",
+      "invoice_date": "2026-11-19",
+      "freight": "110.00",
+      "tax": "0.00",
+      "discount": "0.00",
+      "total_amount": "2970.00",
+      "auto_post": true,
+      "lines": [
+        {
+          "sku": "PKG-4410",
+          "gl_account": "5120-PACKAGING",
+          "quantity": "120",
+          "unit_price": "14.50",
+          "line_total": "1740.00"
+        },
+        {
+          "sku": "PKG-4492",
+          "gl_account": "5120-PACKAGING",
+          "quantity": "40",
+          "unit_price": "28.00",
+          "line_total": "1120.00"
+        }
+      ]
+    },
+    "pdf": "01_clean_baseline.pdf",
+    "pages": 1,
+    "is_raster_scan": false,
+    "mode": "offline_ground_truth"
+  },
+  {
+    "case_id": "02_skewed_scan_noise",
+    "invoice_number": "INV-SV-33108",
+    "po_number": "PO-2026-8802",
+    "vendor_name": "Sierra Valve & Controls Inc.",
+    "status": "AUTO_APPROVE",
+    "total_amount": "2835.38",
+    "line_count": 2,
+    "math_ok": true,
+    "discrepancies": [],
+    "erp_payload": {
+      "posting_type": "AP_PO_INVOICE",
+      "po_number": "PO-2026-8802",
+      "invoice_number": "INV-SV-33108",
+      "invoice_date": "2026-11-18",
+      "freight": "75.00",
+      "tax": "210.38",
+      "discount": "0.00",
+      "total_amount": "2835.38",
+      "auto_post": true,
+      "lines": [
+        {
+          "sku": "VLV-209",
+          "gl_account": "5310-MAINT",
+          "quantity": "6",
+          "unit_price": "340.00",
+          "line_total": "2040.00"
+        },
+        {
+          "sku": "GSK-882",
+          "gl_account": "5310-MAINT",
+          "quantity": "12",
+          "unit_price": "42.50",
+          "line_total": "510.00"
+        }
+      ]
+    },
+    "pdf": "02_skewed_scan_noise.pdf",
+    "pages": 1,
+    "is_raster_scan": true,
+    "mode": "offline_ground_truth"
+  },
+  {
+    "case_id": "03_multipage_split_table",
+    "invoice_number": "INV-BM-61904",
+    "po_number": "PO-2026-8803",
+    "vendor_name": "Bayview MRO Distributors",
+    "status": "AUTO_APPROVE",
+    "total_amount": "2488.00",
+    "line_count": 14,
+    "math_ok": true,
+    "discrepancies": [],
+    "erp_payload": {
+      "posting_type": "AP_PO_INVOICE",
+      "po_number": "PO-2026-8803",
+      "invoice_number": "INV-BM-61904",
+      "invoice_date": "2026-11-21",
+      "freight": "140.00",
+      "tax": "0.00",
+      "discount": "0.00",
+      "total_amount": "2488.00",
+      "auto_post": true,
+      "lines": [
+        {
+          "sku": "MRO-101",
+          "gl_account": "5310-MAINT",
+          "quantity": "5",
+          "unit_price": "20.00",
+          "line_total": "100.00"
+        },
+        {
+          "sku": "MRO-102",
+          "gl_account": "5310-MAINT",
+          "quantity": "6",
+          "unit_price": "22.00",
+          "line_total": "132.00"
+        },
+        {
+          "sku": "MRO-103",
+          "gl_account": "5310-MAINT",
+          "quantity": "4",
+          "unit_price": "24.00",
+          "line_total": "96.00"
+        },
+        {
+          "sku": "MRO-104",
+          "gl_account": "5310-MAINT",
+          "quantity": "5",
+          "unit_price": "26.00",
+          "line_total": "130.00"
+        },
+        {
+          "sku": "MRO-105",
+          "gl_account": "5310-MAINT",
+          "quantity": "6",
+          "unit_price": "28.00",
+          "line_total": "168.00"
+        },
+        {
+          "sku": "MRO-106",
+          "gl_account": "5310-MAINT",
+          "quantity": "4",
+          "unit_price": "30.00",
+          "line_total": "120.00"
+        },
+        {
+          "sku": "MRO-107",
+          "gl_account": "5310-MAINT",
+          "quantity": "5",
+          "unit_price": "32.00",
+          "line_total": "160.00"
+        },
+        {
+          "sku": "MRO-108",
+          "gl_account": "5310-MAINT",
+          "quantity": "6",
+          "unit_price": "34.00",
+          "line_total": "204.00"
+        },
+        {
+          "sku": "MRO-109",
+          "gl_account": "5310-MAINT",
+          "quantity": "4",
+          "unit_price": "36.00",
+          "line_total": "144.00"
+        },
+        {
+          "sku": "MRO-110",
+          "gl_account": "5310-MAINT",
+          "quantity": "5",
+          "unit_price": "38.00",
+          "line_total": "190.00"
+        },
+        {
+          "sku": "MRO-111",
+          "gl_account": "5310-MAINT",
+          "quantity": "6",
+          "unit_price": "40.00",
+          "line_total": "240.00"
+        },
+        {
+          "sku": "MRO-112",
+          "gl_account": "5310-MAINT",
+          "quantity": "4",
+          "unit_price": "42.00",
+          "line_total": "168.00"
+        },
+        {
+          "sku": "MRO-113",
+          "gl_account": "5310-MAINT",
+          "quantity": "5",
+          "unit_price": "44.00",
+          "line_total": "220.00"
+        },
+        {
+          "sku": "MRO-114",
+          "gl_account": "5310-MAINT",
+          "quantity": "6",
+          "unit_price": "46.00",
+          "line_total": "276.00"
+        }
+      ]
+    },
+    "pdf": "03_multipage_split_table.pdf",
+    "pages": 2,
+    "is_raster_scan": false,
+    "mode": "offline_ground_truth"
+  },
+  {
+    "case_id": "04_merged_sku_freight_tax_split",
+    "invoice_number": "INV-CC-51209",
+    "po_number": "PO-2026-8804",
+    "vendor_name": "Cascade Cold-Chain Supply",
+    "status": "AUTO_APPROVE",
+    "total_amount": "3705.31",
+    "line_count": 2,
+    "math_ok": true,
+    "discrepancies": [],
+    "erp_payload": {
+      "posting_type": "AP_PO_INVOICE",
+      "po_number": "PO-2026-8804",
+      "invoice_number": "INV-CC-51209",
+      "invoice_date": "2026-11-21",
+      "freight": "215.00",
+      "tax": "271.01",
+      "discount": "65.70",
+      "total_amount": "3705.31",
+      "auto_post": true,
+      "lines": [
+        {
+          "sku": "CLD-770",
+          "gl_account": "5400-LOGISTICS",
+          "quantity": "30",
+          "unit_price": "62.00",
+          "line_total": "1860.00"
+        },
+        {
+          "sku": "CLD-775",
+          "gl_account": "5400-LOGISTICS",
+          "quantity": "15",
+          "unit_price": "95.00",
+          "line_total": "1425.00"
+        }
+      ]
+    },
+    "pdf": "04_merged_sku_freight_tax_split.pdf",
+    "pages": 1,
+    "is_raster_scan": false,
+    "mode": "offline_ground_truth"
+  },
+  {
+    "case_id": "05_partial_backorder_variance",
+    "invoice_number": "INV-PC-88410",
+    "po_number": "PO-2026-8805",
+    "vendor_name": "Pacific Corrugated Co.",
+    "status": "NEEDS_REVIEW",
+    "total_amount": "5905.00",
+    "line_count": 1,
+    "math_ok": true,
+    "discrepancies": [
+      {
+        "code": "UNIT_PRICE_VARIANCE",
+        "severity": "block",
+        "sku": "COR-901",
+        "detail": "invoiced 11.45 vs PO 11.00 (4.09%)"
+      },
+      {
+        "code": "QTY_RECEIPT_MISMATCH",
+        "severity": "block",
+        "sku": "COR-901",
+        "detail": "invoiced qty 500 > warehouse received 350 (backorder 150)"
+      }
+    ],
+    "erp_payload": {
+      "posting_type": "AP_PO_INVOICE",
+      "po_number": "PO-2026-8805",
+      "invoice_number": "INV-PC-88410",
+      "invoice_date": "2026-11-22",
+      "freight": "180.00",
+      "tax": "0.00",
+      "discount": "0.00",
+      "total_amount": "5905.00",
+      "auto_post": false,
+      "lines": [
+        {
+          "sku": "COR-901",
+          "gl_account": "5120-PACKAGING",
+          "quantity": "500",
+          "unit_price": "11.45",
+          "line_total": "5725.00"
+        }
+      ]
+    },
+    "pdf": "05_partial_backorder_variance.pdf",
+    "pages": 1,
+    "is_raster_scan": false,
+    "mode": "offline_ground_truth"
+  },
+  {
+    "case_id": "06_negative_credit_memo",
+    "invoice_number": "CM-RL-4419",
+    "po_number": "PO-2026-8806",
+    "vendor_name": "Redwood Logistics Group",
+    "status": "CREDIT_MEMO",
+    "total_amount": "-1420.00",
+    "line_count": 1,
+    "math_ok": true,
+    "discrepancies": [],
+    "erp_payload": {
+      "posting_type": "AP_CREDIT_MEMO",
+      "po_number": "PO-2026-8806",
+      "invoice_number": "CM-RL-4419",
+      "net_amount": "-1420.00",
+      "requires_ap_review": true
+    },
+    "pdf": "06_negative_credit_memo.pdf",
+    "pages": 1,
+    "is_raster_scan": false,
+    "mode": "offline_ground_truth"
+  }
+]

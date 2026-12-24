@@ -71,8 +71,62 @@ def test_arithmetic_mismatch_and_missing_po_rejected(tmp_path: Path) -> None:
     assert any(d.code == "GRAND_TOTAL_MISMATCH" for d in bad_math.discrepancies)
 
 
-def test_normalize_sku_handles_merged_cell() -> None:
+def test_one_sku_split_over_two_lines_cannot_overbill(tmp_path: Path) -> None:
+    manifest = json.loads(generate_pack(tmp_path).read_text(encoding="utf-8"))
+    case = manifest["cases"][0]
+    inv = ExtractedInvoice.model_validate(case["invoice"])
+    po = PurchaseOrder.model_validate(case["po"])
+    rcv = GoodsReceipt.model_validate(case["receipt"])
+
+    # Bill the first line twice, with totals that add up. Each line alone is within the PO.
+    first = inv.lines[0]
+    doubled = inv.model_copy(
+        update={
+            "lines": [first, *inv.lines],
+            "subtotal": inv.subtotal + first.line_total,
+            "total_amount": inv.total_amount + first.line_total,
+        }
+    )
+    result = match_invoice("split_sku", doubled, po, rcv)
+    assert result.math_ok is True
+    assert result.status == MatchStatus.NEEDS_REVIEW
+    assert {"QTY_OVER_PO", "QTY_RECEIPT_MISMATCH"} <= {d.code for d in result.discrepancies}
+
+
+def test_one_sku_split_over_two_lines_of_every_document_passes(tmp_path: Path) -> None:
+    case = json.loads(generate_pack(tmp_path).read_text(encoding="utf-8"))["cases"][0]
+    # Double the first line in the invoice, the order and the receipt. All three still agree.
+    for doc in ("invoice", "po", "receipt"):
+        case[doc]["lines"].insert(0, case[doc]["lines"][0])
+    extra = Decimal(case["invoice"]["lines"][0]["line_total"])
+    for field in ("subtotal", "total_amount"):
+        case["invoice"][field] = str(Decimal(case["invoice"][field]) + extra)
+
+    result = match_invoice(
+        "split_everywhere",
+        ExtractedInvoice.model_validate(case["invoice"]),
+        PurchaseOrder.model_validate(case["po"]),
+        GoodsReceipt.model_validate(case["receipt"]),
+    )
+    assert (result.status, result.discrepancies) == (MatchStatus.AUTO_APPROVE, [])
+
+
+def test_invoice_without_lines_goes_to_a_person(tmp_path: Path) -> None:
+    case = json.loads(generate_pack(tmp_path).read_text(encoding="utf-8"))["cases"][0]
+    empty = {**case["invoice"], "lines": [], "subtotal": "0", "freight": "50", "tax": "0", "discount": "0", "total_amount": "50"}
+    result = match_invoice(
+        "no_lines",
+        ExtractedInvoice.model_validate(empty),
+        PurchaseOrder.model_validate(case["po"]),
+        GoodsReceipt.model_validate(case["receipt"]),
+    )
+    assert result.status == MatchStatus.NEEDS_REVIEW
+    assert [d.code for d in result.discrepancies] == ["NO_LINES"]
+
+
+def test_normalize_sku_handles_merged_cell_and_blank() -> None:
     assert normalize_sku("cld-770 [EA] - Insulated Blankets") == "CLD-770"
+    assert normalize_sku("   ") == ""
 
 
 def test_reducto_client_upload_and_extract_roundtrip(tmp_path: Path) -> None:
@@ -88,8 +142,8 @@ def test_reducto_client_upload_and_extract_roundtrip(tmp_path: Path) -> None:
             return httpx.Response(200, json={"file_id": "reducto://synthetic-01"})
         if request.url.path == "/extract":
             body = json.loads(request.content.decode("utf-8"))
-            assert body["document_url"] == "reducto://synthetic-01"
-            assert "properties" in body["schema"]
+            assert body["input"] == "reducto://synthetic-01"
+            assert "properties" in body["instructions"]["schema"]
             return httpx.Response(200, json={"result": case["invoice"]})
         return httpx.Response(404)
 

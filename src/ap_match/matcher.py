@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from decimal import Decimal
 
 from .models import (
@@ -17,8 +18,16 @@ PRICE_PCT_TOL = Decimal("0.01")
 
 def normalize_sku(raw: str) -> str:
     """Handle merged SKU/UOM cells like 'CLD-770 [EA] - Insulated...' by taking the leading code."""
-    token = raw.strip().upper().split()[0]
+    token = (raw.upper().split() or [""])[0]
     return token.rstrip(",;:")
+
+
+def sum_by_sku(pairs: Iterable[tuple[str, Decimal]]) -> dict[str, Decimal]:
+    totals: dict[str, Decimal] = {}
+    for sku, qty in pairs:
+        key = normalize_sku(sku)
+        totals[key] = totals.get(key, Decimal("0")) + qty
+    return totals
 
 
 def match_invoice(
@@ -116,8 +125,15 @@ def match_invoice(
             discrepancies=discrepancies,
         )
 
-    po_lines = {normalize_sku(l.sku): l for l in po.lines}
-    rcv_lines = {normalize_sku(l.sku): l.received_qty for l in (receipt.lines if receipt else [])}
+    # One SKU can sit on several lines of any document, so compare totals per SKU.
+    # If the order lists one SKU at two prices, the lowest is used, and a person checks the rest.
+    po_lines = {normalize_sku(l.sku): l for l in sorted(po.lines, key=lambda l: l.unit_price, reverse=True)}
+    ordered = sum_by_sku((l.sku, l.ordered_qty) for l in po.lines)
+    received = sum_by_sku((l.sku, l.received_qty) for l in (receipt.lines if receipt else []))
+    billed = sum_by_sku((l.sku, l.quantity) for l in invoice.lines)
+
+    if not invoice.lines:
+        discrepancies.append(Discrepancy(code="NO_LINES", severity="block", detail="Invoice has no line items"))
 
     if po.expected_freight_cap > 0 and invoice.freight > po.expected_freight_cap + MONEY_TOL:
         discrepancies.append(
@@ -145,7 +161,7 @@ def match_invoice(
 
         # Unit price variance check (1% or $0.02 tolerance)
         price_diff = abs(ln.unit_price - pl.unit_price)
-        pct_diff = (price_diff / pl.unit_price) if pl.unit_price else Decimal("0")
+        pct_diff = (price_diff / pl.unit_price) if pl.unit_price else Decimal("1")
         if price_diff > MONEY_TOL and pct_diff > PRICE_PCT_TOL:
             discrepancies.append(
                 Discrepancy(
@@ -157,13 +173,13 @@ def match_invoice(
             )
 
         # Ordered quantity check
-        if ln.quantity > pl.ordered_qty:
+        if billed[sku] > ordered[sku]:
             discrepancies.append(
                 Discrepancy(
                     code="QTY_OVER_PO",
                     severity="block",
                     sku=sku,
-                    detail=f"invoiced qty {ln.quantity} > PO ordered {pl.ordered_qty}",
+                    detail=f"invoiced qty {billed[sku]} > PO ordered {ordered[sku]}",
                 )
             )
 
@@ -178,14 +194,14 @@ def match_invoice(
                 )
             )
         else:
-            rcv_qty = rcv_lines.get(sku, Decimal("0"))
-            if ln.quantity > rcv_qty:
+            rcv_qty = received.get(sku, Decimal("0"))
+            if billed[sku] > rcv_qty:
                 discrepancies.append(
                     Discrepancy(
                         code="QTY_RECEIPT_MISMATCH",
                         severity="block",
                         sku=sku,
-                        detail=f"invoiced qty {ln.quantity} > warehouse received {rcv_qty} (backorder {ln.quantity - rcv_qty})",
+                        detail=f"invoiced qty {billed[sku]} > warehouse received {rcv_qty} (backorder {billed[sku] - rcv_qty})",
                     )
                 )
 
